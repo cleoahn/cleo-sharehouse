@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /tips.html
 
 # AI 검색·생성 엔진 (AEO/GEO)
 User-agent: GPTBot

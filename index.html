@@ -261,6 +261,16 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
 .cost-side li::before{content:"";flex:0 0 6px;height:6px;margin-top:.6em;border-radius:50%;background:var(--coral)}
 .cost-side .foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 
+/* rule photo */
+.feat figure.rule-photo{margin-top:18px}
+.rule-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.rule-photo figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* tips banner */
+.tips-banner{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,4vw,40px);align-items:center;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:4px;background:#fff;padding:clamp(24px,4vw,40px)}
+.tips-banner h2{font-size:clamp(20px,2.4vw,27px)}
+.tips-banner p{margin-top:12px;font-size:15px;color:#4F4F4F;line-height:1.85;max-width:54em}
+
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);counter-reset:step}
 .step{padding:30px 26px 30px 0;border-bottom:1px solid var(--line);position:relative}
@@ -321,6 +331,7 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
   .step:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
   .nav{display:none}
   .head-cta{display:none}
+  .tips-banner{grid-template-columns:1fr}
   .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .mobile-cta .btn{flex:1;padding:15px 10px;font-size:14.5px}
   .site-foot{padding-bottom:110px}
@@ -356,6 +367,7 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
       <a href="#cost">비용·계약</a>
       <a href="#visit">입주 절차</a>
       <a href="#faq">FAQ</a>
+      <a href="tips.html">생활꿀팁</a>
     </nav>
     <a class="btn btn-primary head-cta" href="https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ" target="_blank" rel="noopener">입주 문의</a>
   </div>
@@ -500,6 +512,14 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
             <h3><span class="num">04</span>금연 아파트 · 공동생활 매너</h3>
             <p>금연 아파트라 전자담배를 포함해 흡연자는 입주할 수 없습니다. 타인과 함께 생활하는 환경인 만큼 공동생활 매너와 기본 태도를 중요하게 보고, 규칙에 동의하는 학생만 계약합니다.</p>
           </li>
+          <li>
+            <h3><span class="num">05</span>연 1회, 학생들과 외식하는 날</h3>
+            <p>연 1회 비정기적으로 입주 학생들과 함께 외식하는 모임을 갖습니다. 저보다 학생들이 더 바빠서 날짜를 잡기 어렵지만, 정기방문 일정에 맞춰 기말고사 응원 자리를 만들곤 합니다. 인하대역 양식 맛집에서 함께 먹으며 학교생활과 생활 불편, 고민을 나눕니다. 함께하지 못한 학생에게는 따뜻한 죽을 사 가 챙기기도 합니다.</p>
+            <figure class="rule-photo">
+              <img src="/assets/dining.webp" width="900" height="675" loading="lazy" alt="인하대역 라르고에서 입주 학생들과 함께 먹은 마르게리타 피자">
+              <figcaption>2026년 12월, 기말고사 응원 자리로 인하대역 라르고에서 함께한 점심. (사진: 운영자 블로그)</figcaption>
+            </figure>
+          </li>
         </ul>
         <div class="tag-row" aria-label="제공 생활소모품">
           <span class="tag">주방세제</span><span class="tag">고무장갑</span><span class="tag">행주</span><span class="tag">수세미</span>
@@ -629,6 +649,20 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
     </div>
   </section>
 
+  <!-- TIPS BANNER -->
+  <section class="sec" id="tips" aria-labelledby="tips-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="tips-banner">
+        <div>
+          <p class="sec-label">생활꿀팁</p>
+          <h2 id="tips-title">만실인 학기에도, 도움 되는 정보는 남겨둡니다</h2>
+          <p>방이 없어 함께 생활하지 못해도 인하대 근처에서 방을 구하는 학생에게 도움이 되도록, 8년간 쌓인 계약 전 확인 기준과 인하대역·용현동 주변 부동산·맛집 정보를 한 페이지에 정리해 두었습니다.</p>
+        </div>
+        <a class="btn btn-primary" href="tips.html">생활꿀팁 보기</a>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="sec contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
@@ -639,6 +673,7 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
         <div class="contact-actions">
           <a class="btn btn-primary" href="https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ" target="_blank" rel="noopener">입주 신청서 작성</a>
           <a class="btn btn-ghost" href="https://m.blog.naver.com/mtree8" target="_blank" rel="noopener">블로그 최신 공지 보기</a>
+          <a class="btn btn-ghost" href="tips.html">생활꿀팁 · 인하대 자취 정보</a>
         </div>
         <dl class="addr">
           <dt>주소</dt>
@@ -667,6 +702,7 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
         <a href="#space">공간</a>
         <a href="#cost">비용·계약</a>
         <a href="#faq">FAQ</a>
+        <a href="tips.html">생활꿀팁</a>
         <a href="https://m.blog.naver.com/mtree8" target="_blank" rel="noopener">블로그</a>
         <a href="https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ" target="_blank" rel="noopener">입주 신청서</a>
       </nav>

@@ -17,5 +17,19 @@
       <image:loc>https://cleo-sharehouse.vercel.app/assets/room2.webp</image:loc>
       <image:title>클레오쉐어하우스 안방 2인실</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://cleo-sharehouse.vercel.app/assets/dining.webp</image:loc>
+      <image:title>입주 학생들과 함께한 인하대역 라르고 점심</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cleo-sharehouse.vercel.app/tips.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cleo-sharehouse.vercel.app/assets/dining.webp</image:loc>
+      <image:title>인하대역 라르고에서 입주 학생들과 함께한 점심</image:title>
+    </image:image>
   </url>
 </urlset>
