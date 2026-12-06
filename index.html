@@ -226,9 +226,10 @@ h2{font-size:clamp(26px,3.1vw,38px);line-height:1.38;letter-spacing:-0.03em;font
 .shot{position:relative;background:var(--gray);border-radius:4px;overflow:hidden}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
 .shot:hover img{transform:scale(1.02)}
-.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(20,20,20,.62),rgba(20,20,20,0));color:#fff}
-.shot .cap strong{display:block;font-size:16px;font-weight:600;letter-spacing:-0.02em}
-.shot .cap span{display:block;font-size:12.5px;opacity:.88;margin-top:2px}
+.shot .cap,.setup-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(20,20,20,.62),rgba(20,20,20,0));color:#fff}
+.setup-photo .cap{padding:40px 18px 16px}
+.shot .cap strong,.setup-photo .cap strong{display:block;font-size:16px;font-weight:600;letter-spacing:-0.02em}
+.shot .cap span,.setup-photo .cap span{display:block;font-size:12.5px;opacity:.88;margin-top:2px}
 .shot.wide{grid-column:1 / -1}
 .shot.wide img{aspect-ratio:21/9}
 .note{margin-top:18px;font-size:13px;color:var(--muted)}
@@ -285,6 +286,8 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
 
 /* move-in setup */
 .setup{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
+.setup-photo{grid-column:1 / -1;margin:0 0 clamp(22px,3vw,30px);position:relative;background:var(--gray);border-radius:4px;overflow:hidden}
+.setup-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;display:block}
 .setup-intro .desc{margin-top:14px;font-size:15px;line-height:1.85;color:#4F4F4F}
 .setup-intro h3{font-size:clamp(19px,2.2vw,24px);line-height:1.45;letter-spacing:-0.025em;font-weight:700}
 .setup-list{display:grid;border-top:1px solid var(--line)}
@@ -354,6 +357,7 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
   .wrap{padding:0 20px}
   .gallery{grid-template-columns:1fr}
   .shot.wide img{aspect-ratio:4/3}
+  .setup-photo img{aspect-ratio:4/3;object-position:50% 50%}
   .steps{grid-template-columns:1fr}
   .step, .step + .step{padding:24px 0;border-left:0}
   .callout{grid-template-columns:1fr}
@@ -613,6 +617,10 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
         </li>
       </ol>
       <div class="setup">
+        <figure class="setup-photo">
+          <img src="/assets/prep-room.webp" width="900" height="675" loading="lazy" alt="청소와 세탁을 마치고 침대·책상·수납장을 세팅한 1인실">
+          <figcaption class="cap"><strong>입주 전 방 상태</strong><span>청소·소독과 세탁을 마친 뒤, 짐을 들이기 전 방 모습</span></figcaption>
+        </figure>
         <div class="setup-intro">
           <p class="sec-label">입주 전 준비</p>
           <h3>방 상태와 개인 칸,<br>입주 전에 사진으로 먼저 보냅니다</h3>
@@ -626,10 +634,6 @@ table.cost td.price{font-variant-numeric:tabular-nums;font-weight:600}
           <li>
             <strong><span class="k">02</span>개인 지정 칸(A·B·C) 표시 사진</strong>
             <p>신발장, 주방 수납장, 냉장고·냉동고, 화장실 수납장마다 개인 칸을 정해 두고, 칸 이름을 표시해 찍은 사진을 보내드립니다.</p>
-          </li>
-          <li>
-            <strong><span class="k">03</span>카드키와 웰컴 초콜릿</strong>
-            <p>아파트 입주자용 카드키와 웰컴 초콜릿을 미리 세팅해 두고 입주 당일 바로 쓸 수 있게 준비합니다.</p>
           </li>
         </ul>
       </div>
