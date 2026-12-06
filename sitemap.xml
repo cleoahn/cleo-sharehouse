@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cleo-sharehouse.vercel.app/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cleo-sharehouse.vercel.app/assets/hero.webp</image:loc>
+      <image:title>클레오쉐어하우스 거실</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cleo-sharehouse.vercel.app/assets/room1.webp</image:loc>
+      <image:title>클레오쉐어하우스 1인실</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cleo-sharehouse.vercel.app/assets/room2.webp</image:loc>
+      <image:title>클레오쉐어하우스 안방 2인실</image:title>
+    </image:image>
+  </url>
+</urlset>
