@@ -14,7 +14,6 @@
 - 주소: 인천광역시 미추홀구 SK스카이뷰 아파트 3번게이트 (상세 주소는 입주자에게만 공개)
 - 외부 차량 진입: 외부 차량 진입 시, 미리 예약하고 3번 게이트로 입차해야 합니다.
 - 대상: 인하대·인하공전 여학생 중심, 여성 전용, 만 18세~28세
-- 외국인·교환학생: 현재 받지 않음. 국내(한국어 사용) 인하대·인하공전 여학생(만 18~28세)만 입주 가능
 - 정원: 4명
 - 객실: 1인실 2실, 안방 2인실 1실
 - 운영 시작: 2019년 (2026년 기준 8년째)
@@ -78,7 +77,7 @@ Cleo Sharehouse is a women-only apartment sharehouse for four students at Inha U
 - 2027 rates: single room KRW 650,000/month, deposit KRW 3,000,000; twin room KRW 500,000/month, deposit KRW 2,000,000; move-in fee KRW 100,000; apartment maintenance split 1/N; water purifier and internet paid by the manager
 - Contracts: 6-month terms (1st semester 26 Feb–25 Aug, 2nd semester 31 Aug–23 Feb). The contract deposit is not refunded if a contract is cancelled because of a dormitory place.
 - Location: Gate 3, SK Skyview Apartments, Michuhol-gu, Incheon. The exact address is given to residents only. Visitors arriving by car must book ahead and enter through Gate 3.
-- Eligibility: currently open to domestic (Korean-speaking) female students at Inha University and Inha Technical College, ages 18–28. International and exchange students are not eligible at this time.
+- Eligibility: female students at Inha University and Inha Technical College, ages 18–28.
 - The application form and the blog are in Korean. English page: https://cleo-sharehouse.vercel.app/en.html
 
 ## 생활꿀팁 페이지 (/tips.html)
