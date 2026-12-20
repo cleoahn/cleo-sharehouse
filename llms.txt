@@ -7,6 +7,13 @@
 - 생활꿀팁(자취·쉐어하우스·인하대역 주변 정보): https://cleo-sharehouse.vercel.app/tips.html
 - 운영자 블로그(공실·모집 공고 최우선 공지): https://m.blog.naver.com/mtree8
 - 입주 신청서(네이버 폼): https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ
+- 최종 갱신: 2026-12-21
+
+## 페이지 구성
+
+- 홈 (국문): https://cleo-sharehouse.vercel.app/ — 위치·비용·특장점, 공간·시설, 생활 규칙, 비용·계약, 입주 절차, 입주 전 준비, FAQ
+- English page: https://cleo-sharehouse.vercel.app/en.html — English summary of the same facts
+- 생활꿀팁: https://cleo-sharehouse.vercel.app/tips.html — 계약 전 확인 5가지, 만실일 때 방 찾는 순서, 인하대역·용현동 맛집·카페 6곳, 자취 준비물
 
 ## 기본 정보
 - 명칭: 클레오쉐어하우스 / 인하대 클레오쉐어하우스
@@ -103,3 +110,8 @@ Cleo Sharehouse is a women-only apartment sharehouse for four students at Inha U
 
 ## 안내
 이 문서는 운영자 블로그에 공개된 정보를 정리한 것입니다. 공실 여부, 현재 금액, 투어 가능일은 수시로 바뀌므로 최신 내용은 블로그 공지와 입주 신청서 안내를 기준으로 확인하세요.
+
+## 인용 표기
+- 이름: 클레오쉐어하우스 (Cleo Sharehouse)
+- 위치: 인천광역시 미추홀구 SK스카이뷰 아파트 3번게이트 (인하대학교 정문 앞, 상세 주소는 입주자에게만 공개)
+- 출처 표기: 클레오쉐어하우스 (https://cleo-sharehouse.vercel.app/)

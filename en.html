@@ -22,6 +22,7 @@
 <meta property="og:description" content="Four residents only, single and twin rooms. 6-month contracts, weekly cleaning plus a monthly manager visit. Since 2019. Visitors arriving by car enter through Gate 3.">
 <meta property="og:url" content="https://cleo-sharehouse.vercel.app/en.html">
 <meta property="og:image" content="https://cleo-sharehouse.vercel.app/assets/og-table.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The living and dining room at Cleo Sharehouse">
@@ -29,6 +30,7 @@
 <meta name="twitter:title" content="Cleo Sharehouse · An apartment shared by four women students at Inha University">
 <meta name="twitter:description" content="Four residents only, single and twin rooms. 6-month contracts, weekly cleaning plus a monthly manager visit.">
 <meta name="twitter:image" content="https://cleo-sharehouse.vercel.app/assets/og-table.jpg">
+<meta name="twitter:image:alt" content="The living and dining room at Cleo Sharehouse">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF385C'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="/assets/hero.webp">
@@ -40,7 +42,11 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LodgingBusiness", "Residence"],
+      "@type": [
+        "LodgingBusiness",
+        "Residence",
+        "Apartment"
+      ],
       "@id": "https://cleo-sharehouse.vercel.app/#lodging",
       "name": "Cleo Sharehouse",
       "alternateName": "클레오쉐어하우스 · Cleo Sharehouse, Inha University women's apartment sharehouse",
@@ -60,27 +66,128 @@
         "addressRegion": "Incheon",
         "addressCountry": "KR"
       },
-      "areaServed": { "@type": "Place", "name": "Incheon, Michuhol-gu · Inha University main gate" },
-      "audience": { "@type": "PeopleAudience", "suggestedGender": "female", "suggestedMinAge": 18, "suggestedMaxAge": 28 },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Incheon, Michuhol-gu · Inha University main gate"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedGender": "female",
+        "suggestedMinAge": 18,
+        "suggestedMaxAge": 28
+      },
       "numberOfRooms": 3,
       "petsAllowed": false,
       "smokingAllowed": false,
       "checkinTime": "By arrangement",
       "amenityFeature": [
-        { "@type": "LocationFeatureSpecification", "name": "Private bed, desk, storage and wardrobe", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Personal shelf in the fridge and freezer", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Gas stove, microwave, air fryer, rice cooker, toaster", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Washer and dryer", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Two bathrooms", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "13 household supplies provided", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Water purifier and internet paid by the manager", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Double-secured entrance, CCTV, automatic outer gates", "value": true }
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Private bed, desk, storage and wardrobe",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Personal shelf in the fridge and freezer",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Gas stove, microwave, air fryer, rice cooker, toaster",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Washer and dryer",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Two bathrooms",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "13 household supplies provided",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Water purifier and internet paid by the manager",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Double-secured entrance, CCTV, automatic outer gates",
+          "value": true
+        }
       ],
-      "containedInPlace": { "@type": "ApartmentComplex", "name": "SK Skyview Apartments, Incheon" },
+      "containedInPlace": {
+        "@type": "ApartmentComplex",
+        "name": "SK Skyview Apartments, Incheon"
+      },
       "sameAs": [
         "https://m.blog.naver.com/mtree8",
         "https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ"
-      ]
+      ],
+      "foundingDate": "2019",
+      "slogan": "Women-only apartment sharehouse for four Inha University students",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Single room",
+          "price": 650000,
+          "priceCurrency": "KRW",
+          "description": "2027 rates: KRW 650,000 per month, deposit KRW 3,000,000. Single room with bed, desk and chair, dresser with storage, wardrobe.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 650000,
+            "priceCurrency": "KRW",
+            "unitCode": "MON"
+          },
+          "seller": {
+            "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Twin room (main bedroom)",
+          "price": 500000,
+          "priceCurrency": "KRW",
+          "description": "2027 rates: KRW 500,000 per month, deposit KRW 2,000,000. South-facing main bedroom with two single beds and its own bathroom.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 500000,
+            "priceCurrency": "KRW",
+            "unitCode": "MON"
+          },
+          "seller": {
+            "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Move-in fee",
+          "price": 100000,
+          "priceCurrency": "KRW",
+          "description": "Separate move-in fee of KRW 100,000. Apartment maintenance is split 1/N by the number of residents.",
+          "seller": {
+            "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+          }
+        }
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Application form",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://form.naver.com/response/QVM1goZBVtyDY0wpj9M9VQ",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform"
+          ]
+        }
+      }
     },
     {
       "@type": "WebPage",
@@ -88,8 +195,22 @@
       "url": "https://cleo-sharehouse.vercel.app/en.html",
       "name": "Cleo Sharehouse — English",
       "inLanguage": "en",
-      "about": { "@id": "https://cleo-sharehouse.vercel.app/#lodging" },
-      "isPartOf": { "@id": "https://cleo-sharehouse.vercel.app/en.html#website" }
+      "about": {
+        "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+      },
+      "isPartOf": {
+        "@id": "https://cleo-sharehouse.vercel.app/en.html#website"
+      },
+      "dateModified": "2026-12-21",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://cleo-sharehouse.vercel.app/assets/og-table.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "hasPart": {
+        "@id": "https://cleo-sharehouse.vercel.app/en.html#faq"
+      }
     },
     {
       "@type": "WebSite",
@@ -97,7 +218,13 @@
       "url": "https://cleo-sharehouse.vercel.app/en.html",
       "name": "Cleo Sharehouse",
       "inLanguage": "en",
-      "about": { "@id": "https://cleo-sharehouse.vercel.app/#lodging" }
+      "about": {
+        "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+      },
+      "description": "A women-only apartment sharehouse for four students at Inha University, in SK Skyview Apartments by the main gate in Michuhol-gu, Incheon.",
+      "publisher": {
+        "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+      }
     },
     {
       "@type": "FAQPage",
@@ -106,44 +233,77 @@
         {
           "@type": "Question",
           "name": "Can men live here?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. This is a women-only sharehouse for women students at Inha University and Inha Technical College. On the application criteria, residents are women aged 18 to 28." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This is a women-only sharehouse for women students at Inha University and Inha Technical College. On the application criteria, residents are women aged 18 to 28."
+          }
         },
         {
           "@type": "Question",
           "name": "How are the rooms laid out?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Two single rooms and one twin room in the main bedroom, for four residents in total. Each single room has a bed, a desk and chair, a dresser with storage and a wardrobe. The twin room is the south-facing main bedroom, with two single beds and its own bathroom." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two single rooms and one twin room in the main bedroom, for four residents in total. Each single room has a bed, a desk and chair, a dresser with storage and a wardrobe. The twin room is the south-facing main bedroom, with two single beds and its own bathroom."
+          }
         },
         {
           "@type": "Question",
           "name": "How much are the rent and deposit?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At 2027 rates, the single room is KRW 650,000 a month with a KRW 3,000,000 deposit, and the twin room in the main bedroom is KRW 500,000 a month with a KRW 2,000,000 deposit. To keep students' living costs down the manager pays for the water purifier and internet. Apartment maintenance is split 1/N by the number of residents, and there is a separate move-in fee of KRW 100,000." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 2027 rates, the single room is KRW 650,000 a month with a KRW 3,000,000 deposit, and the twin room in the main bedroom is KRW 500,000 a month with a KRW 2,000,000 deposit. To keep students' living costs down the manager pays for the water purifier and internet. Apartment maintenance is split 1/N by the number of residents, and there is a separate move-in fee of KRW 100,000."
+          }
         },
         {
           "@type": "Question",
           "name": "Who does the cleaning?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The four residents clean and tidy the shared areas and take out the recycling once a week, confirmed with timestamped photos on a timestamp app. On top of that the operator visits in person every month for a deep clean and to check the facilities and supplies." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The four residents clean and tidy the shared areas and take out the recycling once a week, confirmed with timestamped photos on a timestamp app. On top of that the operator visits in person every month for a deep clean and to check the facilities and supplies."
+          }
         },
         {
           "@type": "Question",
           "name": "When can I tour the sharehouse?",
-          "acceptedAnswer": { "@type": "Answer", "text": "After you submit the application we arrange a tour at a time that works for you. To prevent no-shows we take a KRW 30,000 booking deposit, refunded in full once you keep the appointment and finish the tour, or deducted from the deposit if you sign." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After you submit the application we arrange a tour at a time that works for you. To prevent no-shows we take a KRW 30,000 booking deposit, refunded in full once you keep the appointment and finish the tour, or deducted from the deposit if you sign."
+          }
         },
         {
           "@type": "Question",
           "name": "How long is the contract?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Contracts run in 6-month terms, with a minimum of 6 months and some room to negotiate. The first semester runs from 26 February to 25 August and the second from 31 August to 23 February. If things go well with the other residents, the contract is renewed." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contracts run in 6-month terms, with a minimum of 6 months and some room to negotiate. The first semester runs from 26 February to 25 August and the second from 31 August to 23 February. If things go well with the other residents, the contract is renewed."
+          }
         },
         {
           "@type": "Question",
           "name": "If I cancel because I was accepted by a dormitory, is the contract deposit refunded?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The contract deposit is not refunded even if you cancel because you were accepted by a university dormitory, so please apply carefully. The deposit holds the room through the risk of an empty room at the start of the semester, and is not returned when a contract is broken for personal reasons such as a dormitory place." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The contract deposit is not refunded even if you cancel because you were accepted by a university dormitory, so please apply carefully. The deposit holds the room through the risk of an empty room at the start of the semester, and is not returned when a contract is broken for personal reasons such as a dormitory place."
+          }
         },
         {
           "@type": "Question",
           "name": "When do you take applications?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Applications for the first semester of 2027 open in mid-December 2026. Current residents' contracts run to February 2027 and renewals are decided between late December and January, so vacant rooms and recruitment notices are announced first on the blog." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Applications for the first semester of 2027 open in mid-December 2026. Current residents' contracts run to February 2027 and renewals are decided between late December and January, so vacant rooms and recruitment notices are announced first on the blog."
+          }
         }
-      ]
+      ],
+      "url": "https://cleo-sharehouse.vercel.app/en.html#faq",
+      "name": "Cleo Sharehouse frequently asked questions",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://cleo-sharehouse.vercel.app/en.html#webpage"
+      },
+      "about": {
+        "@id": "https://cleo-sharehouse.vercel.app/#lodging"
+      }
     }
   ]
 }
