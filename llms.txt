@@ -29,7 +29,7 @@
 ## 비용 (2027년 기준)
 - 1인실: 월세 65만 원 / 보증금 300만 원
 - 2인실(안방): 월세 48만 원 / 보증금 200만 원
-- 입주비: 10만 원
+- 입주비: 15만 원
 - 아파트 관리비: 인원수대로 1/N 부담, 계절에 따라 월 5만~7만 원대
 - 제공: 생활소모품 13종 일정량, 정수기·인터넷 비용은 학생들의 생활비를 아끼기 위해 매니저가 부담
 - 금액은 방 타입·계약 시점에 따라 달라질 수 있어, 공실 여부와 현재 금액은 입주 신청서 접수 후 개별 안내
@@ -81,7 +81,7 @@
 ## English summary (/en.html)
 Cleo Sharehouse is a women-only apartment sharehouse for four students at Inha University, in SK Skyview Apartments by the main gate in Michuhol-gu, Incheon.
 - Rooms: two single rooms and one twin room (main bedroom), 4 residents in total
-- 2027 rates: single room KRW 650,000/month, deposit KRW 3,000,000; twin room KRW 480,000/month, deposit KRW 2,000,000; move-in fee KRW 100,000; apartment maintenance split 1/N; water purifier and internet paid by the manager
+- 2027 rates: single room KRW 650,000/month, deposit KRW 3,000,000; twin room KRW 480,000/month, deposit KRW 2,000,000; move-in fee KRW 150,000; apartment maintenance split 1/N; water purifier and internet paid by the manager
 - Contracts: 6-month terms (1st semester 26 Feb–25 Aug, 2nd semester 31 Aug–23 Feb). The contract deposit is not refunded if a contract is cancelled because of a dormitory place.
 - Location: Gate 3, SK Skyview Apartments, Michuhol-gu, Incheon. The exact address is given to residents only. Visitors arriving by car must book ahead and enter through Gate 3.
 - Eligibility: female students at Inha University and Inha Technical College, ages 18–28.
