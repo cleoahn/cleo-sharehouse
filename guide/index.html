@@ -59,6 +59,11 @@
   --chip-done-bg: #FBEFC4;     --chip-done-fg: #5E4400;
   --chip-period-bg: #FADCE0;   --chip-period-fg: #7C2436;
   --chip-renew-bg: #E3D7FA;    --chip-renew-fg: #45207A;
+  --chip-end-bg: #D8F0E3;      --chip-end-fg: #1D5B3F;
+
+  --bye-top: #FFF3DC;
+  --bye-bottom: #FFFBF4;
+  --bye-line: #ECD4A4;
 
   --display: 'Jua', 'Pretendard', system-ui, sans-serif;
   --body: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -89,6 +94,11 @@
     --chip-done-bg: #4A3D12;     --chip-done-fg: #FFE9A6;
     --chip-period-bg: #4E2230;   --chip-period-fg: #FFC7D1;
     --chip-renew-bg: #3E2A66;    --chip-renew-fg: #DDC7FF;
+    --chip-end-bg: #1E4A37;      --chip-end-fg: #B8F0D4;
+
+    --bye-top: #3B2F1D;
+    --bye-bottom: #2C2340;
+    --bye-line: #6A5630;
   }
 }
 
@@ -322,6 +332,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
 .chip-done     { background: var(--chip-done-bg);     color: var(--chip-done-fg); }
 .chip-period   { background: var(--chip-period-bg);   color: var(--chip-period-fg); }
 .chip-renew    { background: var(--chip-renew-bg);    color: var(--chip-renew-fg); }
+.chip-end      { background: var(--chip-end-bg);      color: var(--chip-end-fg); }
 
 .noresults {
   margin: 28px 0 10px;
@@ -689,6 +700,33 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
 }
 .b-note-privacy strong { font-size: 15px; font-weight: 700; color: var(--ink); }
 
+/* ─── 마무리 인사 박스 (계약종료 탭·상세·페이지 하단) ─── */
+.bye {
+  margin: 28px 0 4px;
+  padding: 24px 18px 22px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--bye-top), var(--bye-bottom));
+  border: 1.5px solid var(--bye-line);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.bye .bye-heart { display: block; width: 32px; height: 32px; margin: 0 auto 8px; fill: var(--heart); }
+.bye h2, .bye .bye-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(20px, 5vw, 26px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bye .bye-title { font-size: 21px; }
+.bye p { margin: 10px 0 0; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
+.bye .bye-cheer { color: var(--ink); }
+.bye.bye-compact { margin-top: 20px; padding: 20px 16px 18px; text-align: left; border-radius: 18px; }
+.bye.bye-compact .bye-heart { margin: 0 0 6px; width: 26px; height: 26px; }
+.bye.bye-compact .bye-title { font-size: 19px; }
+.bye.bye-compact p { font-size: 14.5px; }
+
 </style>
 </head>
 <body>
@@ -697,7 +735,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
 <header class="masthead">
   <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
   <h1>인하대클레오쉐어하우스 <span>입주자 안내문</span></h1>
-  <p class="lede">입주자 안내사항과 영상, 사진자료입니다. 원활한 쉐어하우스 생활을 위해 입주자 안내문을 모두 읽고 확인해주세요.</p>
+  <p class="lede">입주자 안내사항과 영상, 사진자료를 모아 두었어요. 편안한 쉐어하우스 생활을 위해 적어 둔 안내문이니, 모두 읽어 보시고 확인해 주시면 감사해요 😊</p>
   <p class="lede-sub">스마트폰에서 바로 볼 수 있도록 안내문과 영상 속 내용을 정리한 페이지예요.</p>
 </header>
 
@@ -705,7 +743,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
   <div class="controls-inner">
     <div class="searchrow">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/></svg>
-      <input id="q" type="search" placeholder="검색 — 도어락, 냉장고, 청소, 관리비…" autocomplete="off" enterkeyhint="search" aria-label="안내문 검색">
+      <input id="q" type="search" placeholder="검색 — 3번게이트, 냉장고, 청소, 보증금…" autocomplete="off" enterkeyhint="search" aria-label="안내문 검색">
       <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -723,10 +761,16 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     <br>
     <button class="btn ghost" type="button" id="resetAll">전체 안내 보기</button>
   </div>
+
+  <section class="bye" id="bye" aria-labelledby="byeTitle">
+    <svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <h2 id="byeTitle">클레오쉐어하우스에서 생활 잘하고 마무리해 주셔서 감사합니다.</h2>
+    <p class="bye-cheer">함께 지내온 시간 덕분에 클레오쉐어하우스도 더 따뜻했어요.<br>앞으로의 새로운 시작도 늘 응원할게요! 💛</p>
+  </section>
 </main>
 
 <footer class="site-foot">
-  <p class="foot-note">유튜브·네이버 블로그·구글폼 링크는 외부로 연결돼요. 안내 내용은 2027년 1월 1일 기준 안내문을 옮겼으며, 개인정보 보호를 위해 실명·연락처가 담긴 부분은 익명 처리하거나 가려 두었습니다.</p>
+  <p class="foot-note">유튜브·네이버 블로그·구글폼 링크는 외부로 연결돼요. 안내 내용은 2027년 1월 1일 기준 안내문을 그대로 옮겼어요. 개인정보 보호를 위해 실명·연락처가 담긴 부분은 익명으로 바꾸거나 가려 두었어요.</p>
 </footer>
 
 <!--
@@ -788,16 +832,16 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
         <div class="sheet-body">
           <div class="b-note-privacy">
             <strong>보안을 위해 공동현관 비밀번호 입력 영상은 넣지 않았어요.</strong>
-            <span>비밀번호와 출입 방법은 입주 확정 후 운영자가 개별로 안내합니다.</span>
+            <span>비밀번호와 출입 방법은 입주 확정 후 운영자가 개별로 안내해 드려요.</span>
           </div>
           <figure class="b-fig"><img src="assets/photo-cardkey.webp" alt="출입 카드키 두 장이 키링에 달린 사진" loading="lazy" decoding="async"></figure>
           <figure class="b-fig"><img src="assets/photo-foodwaste-card.webp" alt="SK VIEW 음식물쓰레기 카드. 인천SK스카이뷰라고 적혀 있고 이름·동·호수·카드번호는 가려져 있다." loading="lazy" decoding="async"><figcaption>음식물쓰레기 카드 — 개인 지급용 (개인정보 보호를 위해 이름·동·호수·카드번호는 가렸어요)</figcaption></figure>
           <ul class="b-ul">
-            <li>2024년 1월에 지상에도 공동 현관 출입구가 생겼어요. 입주자들을 더 안전하게 보호하기 위한 장치라고 생각합니다. 지상 공동 출입구는 새벽 6시~밤 10시까지는 개방되어있고요. 그 외 시간에는 출입카드가 있어야만 들어올 수 있어요. (비밀번호만 안다고 들어올 수 없어요) 입주하실 때, 카드 키 1개 지급해드립니다. (사진은 2인 실에 지급한 거라 2개 인거니 혼동하지 마셔요)</li>
-            <li>입주자 카드키와 음식물쓰레기 카드는 개인 지급해요. 음식물쓰레기 카드는 음식물쓰레기 종량제 기기에만 사용할 수 있어요.</li>
-            <li>퇴실 할 때에는 꼭 함께 반납해주셔야 하고요. 카드키는 입주자 4명 카드와 매니저 비상용 카드 1개, 전체 5개예요. 하나라도 분실하면 전체 5개를 모두 새로 발급받아야 하기 때문에 보증금에서 2만 원을 제외한다는 점 인지해주세요.</li>
+            <li>2024년 1월에 지상에도 공동 현관 출입구가 생겼어요. 입주자들을 더 안전하게 지켜 주는 장치라고 생각해요. 지상 공동 출입구는 새벽 6시~밤 10시까지는 열려 있고요. 그 외 시간에는 출입카드가 있어야만 들어올 수 있어요. (비밀번호만 안다고 들어올 수는 없어요) 입주하실 때 카드 키 1개를 드려요. (사진은 2인실에 지급한 거라 2개예요. 헷갈리지 마세요!)</li>
+            <li>입주자 카드키와 음식물쓰레기 카드는 개인별로 지급해요. 음식물쓰레기 카드는 음식물쓰레기 종량제 기기에만 사용할 수 있어요.</li>
+            <li>퇴실하실 때에는 꼭 함께 돌려주세요. 카드키는 입주자 4명 카드와 매니저 비상용 카드 1개, 전체 5개예요. 하나라도 잃어버리면 전체 5개를 모두 새로 발급받아야 해서 보증금에서 2만 원을 제외해요. 꼭 기억해 주세요!</li>
           </ul>
-          <p class="b-alert">카드키는 <strong>전체 5개(입주자 4명 카드 + 매니저 비상용 카드 1개)</strong>예요. <strong>하나라도 분실하면 전체 5개를 새로 발급받아야 해서 보증금에서 2만 원을 제외</strong>합니다.</p>
+          <p class="b-alert">카드키는 <strong>전체 5개(입주자 4명 카드 + 매니저 비상용 카드 1개)</strong>예요. <strong>하나라도 분실하면 전체 5개를 새로 발급받아야 해서 보증금에서 2만 원을 제외</strong>해요.</p>
         </div>
       </article>
 
@@ -805,7 +849,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="security" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-done">계약완료</span><span>생성일 2024년 7월 28일 오전 11:55</span></div>
-          <h2>🗝️ 아파트 보안 : 현관문 꽉 당겨서 닫기 영상 확인해주세요</h2>
+          <h2>🗝️ 아파트 보안 : 현관문 꼭 당겨서 닫아 주세요</h2>
         </div>
         <div class="sheet-body">
           <section class="b-steps">
@@ -835,7 +879,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
               </li>
             </ol>
           </section>
-          <p class="b-note">현관문이 제대로 닫히지 않으면 외부에 그대로 열려 있을 수 있어요. 드나들 때마다 문을 꽉 당겨 닫고 잠금까지 확인해 주세요.</p>
+          <p class="b-note">현관문이 제대로 닫히지 않으면 밖에 그대로 열려 있을 수 있어요. 드나들 때마다 문을 꼭 당겨 닫고, 잠금까지 확인해 주시면 더 안심돼요 😊</p>
         </div>
       </article>
 
@@ -843,7 +887,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="lights" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-done">계약완료</span><span>생성일 2024년 7월 28일 오후 12:11</span></div>
-          <h2>💡 (일괄소등) 쉐어하우스 내부에 전등이 안들어올 때 꼭 확인해주세요</h2>
+          <h2>💡 (일괄소등) 쉐어하우스 내부에 전등이 안 들어올 때 꼭 확인해 주세요</h2>
         </div>
         <div class="sheet-body">
           <section class="b-steps">
@@ -884,7 +928,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="kitchen" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-period">계약기간</span><span>생성일 2024년 7월 28일 오후 12:11</span></div>
-          <h2>📦 (공용공간) 주방에서 내 공간 찾기 냉장고 냉동고 사이좋게 나눠쓰기 영상 꼭 확인해주세요</h2>
+          <h2>📦 (공용공간) 주방에서 내 공간 찾기 — 냉장고·냉동고 사이좋게 나눠 쓰기, 영상 꼭 확인해 주세요</h2>
         </div>
         <div class="sheet-body">
           <section class="b-steps">
@@ -923,14 +967,14 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
               </li>
             </ol>
           </section>
-          <figure class="b-fig"><img src="assets/photo-fridge.webp" alt="양문형 냉장고 사진" loading="lazy" decoding="async"><figcaption>좌측 냉동고 우측 냉장고에 A.B.C.D 표기된 칸에 따라 나눠사용하시면 됩니다.</figcaption></figure>
+          <figure class="b-fig"><img src="assets/photo-fridge.webp" alt="양문형 냉장고 사진" loading="lazy" decoding="async"><figcaption>좌측 냉동고 우측 냉장고에 A.B.C.D 표기된 칸에 따라 나눠 쓰시면 돼요.</figcaption></figure>
           <ul class="b-ul">
             <li>1인실 A - A 칸 (복도 끝방, 붙박이 장 있는 방)</li>
             <li>1인실 B - B 칸 (현관 들어오면 바로 앞에 있는 가운데 1인실)</li>
             <li>2인실 C - C 칸 (2인실 창문바라보고 좌측)</li>
             <li>2인실 D- D 칸 (2인실 창문바라보고 우측)</li>
-            <li>주방 수납장과 신발장도 동일합니다.</li>
-            <li>2인실 파우더룸과 옷장도 동일합니다.</li>
+            <li>주방 수납장과 신발장도 똑같아요.</li>
+            <li>2인실 파우더룸과 옷장도 똑같이 쓰면 돼요.</li>
           </ul>
         </div>
       </article>
@@ -939,7 +983,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="bill" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-period">계약기간</span><span>생성일 2024년 7월 28일 오후 12:11</span></div>
-          <h2>💣 관리비 알뜰하게 생활하기 관리비폭탄맞지않기위해 일괄소등 꼭 확인해주세요</h2>
+          <h2>💣 관리비 알뜰하게 생활하기 — 관리비 폭탄 맞지 않게 일괄소등 꼭 확인해 주세요</h2>
         </div>
         <div class="sheet-body">
           <section class="b-steps">
@@ -972,17 +1016,17 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
               </li>
             </ol>
           </section>
-          <p class="b-p">관리비는 N/1로 부담합니다. (커뮤니티비용은 제외)</p>
-          <p class="b-p">나는 아껴쓰는 것 같은데, 타인이 아끼는 생각없이 사용하는 걸 보면 이 또한 스트레스 요인이 됩니다.</p>
-          <p class="b-p">개인적인 독립 생활이 중요한 것처럼, 함께 생활하는 사람도 배려해서 불필요한 지출은 생기지 않도록 신경 써주세요.</p>
+          <p class="b-p">관리비는 N/1로 부담해요. (커뮤니티비용은 제외예요)</p>
+          <p class="b-p">내가 아끼는 것 같은데 다른 사람이 아끼지 않고 쓰는 걸 보면, 그 또한 스트레스가 되더라고요.</p>
+          <p class="b-p">개인적인 독립 생활이 중요한 것처럼, 함께 사는 사람도 배려해 주시면 불필요한 지출이 생기지 않아요.</p>
           <ul class="b-ul">
-            <li>평소에는 화장실 환풍기와 거실의 전등은 꼭 끄고 나가기.</li>
-            <li>여름에는 에어컨과 선풍기는 꼭 꺼주시고요.</li>
-            <li>겨울에는 각 방의 보일러, 거실의 보일러도 전원을 꺼주세요. 외출모드로 해놓으셨다가 본가에 가느라 오랫동안 집을 비우는 경우도 있었기 때문에, 관리비 폭탄의 주범이되었어요ㅠ 사용안할 때는 꼭 보일러 전원 Off 하기</li>
-            <li>방안 보일러 온도는 22도~23도가 적정합니다. 반팔입고 26도까지 온도를 올리는 일은 NG(Not Good) 수면양말과 긴팔옷을 입으면서 적정온도로 틀고, 따뜻하게 지내세요^^</li>
+            <li>평소에는 화장실 환풍기와 거실의 전등은 꼭 끄고 나가 주세요.</li>
+            <li>여름에는 에어컨과 선풍기 꼭 꺼 주시고요.</li>
+            <li>겨울에는 각 방의 보일러, 거실의 보일러도 전원을 꺼 주세요. 외출 모드로 해 두셨다가 본가에 가느라 오랫동안 집을 비운 경우도 있었는데, 그게 관리비 폭탄의 주범이었어요ㅠ 사용하지 않을 때는 꼭 보일러 전원을 Off 해 주세요.</li>
+            <li>방 안 보일러 온도는 22~23도가 적당해요. 반팔 입고 26도까지 올리는 건 NG(Not Good)! 수면양말과 긴팔옷을 입고 적정 온도로 틀면 따뜻하게 지낼 수 있어요^^</li>
           </ul>
-          <figure class="b-fig"><img src="assets/photo-boiler.webp" alt="보일러 컨트롤러. 22도로 맞춰진 화면" loading="lazy" decoding="async"><figcaption>겨울 보일러 작동 시, 온도 설정은 22~23도로 해주세요. 집이 넓지 않아서 이 정도만 해도 따뜻합니다.</figcaption></figure>
-          <figure class="b-fig"><img src="assets/photo-living-timestamp.webp" alt="거실 사진. 타임스탬프 2023년 12월 8일 오후 1:18" loading="lazy" decoding="async"><figcaption>외출할 때 아무도 없을 때는 불을 모두 끄고 나가주세요.</figcaption></figure>
+          <figure class="b-fig"><img src="assets/photo-boiler.webp" alt="보일러 컨트롤러. 22도로 맞춰진 화면" loading="lazy" decoding="async"><figcaption>겨울 보일러 작동 시, 온도 설정은 22~23도로 해 주세요. 집이 넓지 않아서 이 정도만 해도 따뜻해요.</figcaption></figure>
+          <figure class="b-fig"><img src="assets/photo-living-timestamp.webp" alt="거실 사진. 타임스탬프 2023년 12월 8일 오후 1:18" loading="lazy" decoding="async"><figcaption>외출할 때 아무도 없을 때는 불을 모두 끄고 나가 주세요.</figcaption></figure>
         </div>
       </article>
 
@@ -990,48 +1034,48 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="cleaning" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-period">계약기간</span><span>생성일 2024년 7월 28일 오후 12:11</span></div>
-          <h2>🧽 공동매너 : 공용공간 청소인증하는 방법 사진 꼭 확인해주시고 자기 순서일 때 단톡방에 인증해주세요.</h2>
+          <h2>🧽 공동매너 : 공용공간 청소인증하는 방법 — 사진 꼭 확인하시고, 자기 순서일 때 단톡방에 인증해 주세요.</h2>
         </div>
         <div class="sheet-body">
-          <p class="b-p">청소 완료된 사진 타임스탬프로 찍고 단톡방에 인증합니다. 다음 순서 친구도 소환해주세요.</p>
+          <p class="b-p">청소를 마친 공간을 타임스탬프 사진으로 찍어서 단톡방에 인증해 주세요. 다음 순서 친구도 불러 주시면 좋아요.</p>
           <figure class="b-fig"><img src="assets/photo-proof-1.webp" alt="카카오톡 단톡방 청소 인증 캡처 1 — 청소한 공간 사진 네 장과 인증 메시지. 참여자 이름은 가려져 있다." loading="lazy" decoding="async"><figcaption>개인정보 보호를 위해 참여자 이름과 프로필 사진은 가려 두었어요.</figcaption></figure>
           <figure class="b-fig"><img src="assets/photo-proof-2.webp" alt="카카오톡 단톡방 청소 인증 캡처 2 — 음식물 쓰레기통을 비운 사진과 인증 메시지. 참여자 이름과 프로필 사진은 가려져 있다." loading="lazy" decoding="async"><figcaption>개인정보 보호를 위해 참여자 이름과 프로필 사진은 가려 두었어요.</figcaption></figure>
           <figure class="b-fig"><img src="assets/photo-recycling.webp" alt="다용도실에 모아 둔 분리수거 봉투" loading="lazy" decoding="async"></figure>
-          <p class="b-p">쉐어하우스에서 생활하는 학생들이 자유롭고 편리하게 생활하기 위해서 클레오 쉐어하우스를 선택해서 오셨습니다.</p>
-          <p class="b-p">개인 공간은 독립적으로 사용하시되, 공용 공간은 함께 사용합니다. 그래서, 공용 공간을 순번을 정해서 생활 청소하는 시스템으로 운영하고 있습니다. (화장실은 2인 1개 사용하므로, 각자 공간을 청소하시면 됩니다.) 공용공간 청소 인증하기를 진행하는 이유는 3가지 입니다.</p>
+          <p class="b-p">쉐어하우스에서 생활하는 학생들이 자유롭고 편리하게 지내도록 클레오 쉐어하우스를 선택해서 오셨어요.</p>
+          <p class="b-p">개인 공간은 독립적으로 쓰시고, 공용 공간은 함께 써요. 그래서 공용 공간은 순번을 정해 생활 청소하는 방식으로 운영하고 있어요. (화장실은 2인이 1개를 쓰니까, 각자 쓰는 공간을 청소해 주시면 돼요.) 공용공간 청소 인증을 함께 하는 이유는 3가지예요.</p>
           <ol class="b-ol">
             <li>
-              <p class="ol-main">클레오 쉐어하우스에서는 4명이 공정하게 청소하며 배려하는 분위기를 만들기 위해서입니다.</p>
+              <p class="ol-main">클레오 쉐어하우스에서는 4명이 공정하게 청소하며 배려하는 분위기를 만들기 위해서예요.</p>
               <div class="ol-subs">
-                <p>처음 만난 여학생 4명이 함께 생활하면서, 이런 공동 규칙이 없으면, 사소한 갈등이 생길 수 있어요. 4명 중, 청소와 분리수거를 하는 학생만 하고, 한번 안 하기 시작한 학생은 한 학기가 되도록 안 하는 경우가 생길 수 있어요. 그러면, 매일 같은 공간에서 얼굴 보고 사는 사이가 스트레스가 될 수 있고요. 결국, 매니저도 모르는 사이, 생활 습관이 바른 친구가 나가게 됩니다.</p>
+                <p>처음 만난 여학생 4명이 함께 생활하면서 이런 공동 규칙이 없으면 사소한 갈등이 생길 수 있어요. 4명 중 청소와 분리수거를 하는 학생만 하고, 한번 안 하기 시작한 학생은 한 학기가 되도록 안 하는 경우도 생길 수 있고요. 그러면 매일 같은 공간에서 얼굴 보고 사는 사이가 스트레스가 되기도 해요. 결국 매니저도 모르는 사이에 생활 습관이 바른 친구가 나가게 되는 경우도 있어요.</p>
                 <p>규칙을 잘 따르고, 생활 습관이 바른 학생은 인정해드리고 싶은 게 제 마음이고요.</p>
               </div>
             </li>
             <li>
-              <p class="ol-main">입주자 개인에게는 성공하는 습관을 만들어드리기 위함입니다.</p>
+              <p class="ol-main">입주자 개인에게는 성공하는 습관을 만들어 드리고 싶어서예요.</p>
               <div class="ol-subs">
-                <p>제가 대학 때부터 27년 동안 현직에서 일하면서, 성인이 된 후에 직장 생활을 하시거나 사업을 하면서, 사회에서 성공하는 사람들을 보면서 배운 한 가지가 있습니다.</p>
-                <p>신입직원 시기부터 자기 공간과 주변을 청소하는 습관을 갖고 있는 사람이 더 인정받고, 중요한 일을 할 수 있게 되고, 그에 대한 보상(연봉, 승진, 인센티브 등) 을 받아갑니다. 팀이나 조직에서 인정받으니 일이 재미있어지고 더 잘하고 싶은 마음으로 일하니, 승승장구할 수 밖에요.</p>
-                <p>일본에서는 화장실 청소를 깨끗히 하면 돈이 들어온다는 속성으로, 일본의 화장실이 깨끗한 편이라고 합니다.</p>
-                <p>(저도 이런거에 관심이 많아서 책과 영상을 찾아보는 편인데, 거기서 본 것 같아요)</p>
+                <p>제가 대학 때부터 27년 동안 현직에서 일하면서, 성인이 된 후에 직장 생활을 하시거나 사업을 하시면서 사회에서 성공하는 사람들을 보며 배운 한 가지가 있어요.</p>
+                <p>신입직원 시기부터 자기 공간과 주변을 청소하는 습관을 가진 사람이 더 인정받고, 중요한 일을 맡을 수 있게 되며, 그에 대한 보상(연봉, 승진, 인센티브 등)을 받아가게 돼요. 팀이나 조직에서 인정받으니 일이 재미있어지고 더 잘하고 싶은 마음으로 일하니, 승승장구할 수밖에요.</p>
+                <p>일본에서는 화장실 청소를 깨끗이 하면 돈이 들어온다는 말이 있는데요, 그래서인지 일본의 화장실이 깨끗한 편이라고 해요.</p>
+                <p>(저도 이런 거에 관심이 많아서 책과 영상을 찾아보는 편인데, 거기서 본 것 같아요)</p>
               </div>
             </li>
             <li>
-              <p class="ol-main">약속 지키는 건 신뢰를 쌓아가는 일입니다. 이미 클레오쉐어하우스에 입주한 학생들은 약속을 잘 지키는 것으로 판단하고, 계약했습니다.</p>
+              <p class="ol-main">약속을 지키는 건 신뢰를 쌓아 가는 일이에요. 이미 클레오쉐어하우스에 입주한 학생들은 약속을 잘 지키는 분들이라고 판단하고 계약했어요.</p>
               <div class="ol-subs">
-                <p>입주신청서 작성, 쉐어하우스 투어, 저와의 연락 등을 하면서, 검증이 되었으니까요. 더 중요한 건, 여러분의 목적을 위해 (학업, 직장 등) 클레오쉐어하우스에서 생활하는 기간이지요. 한 달에 한 번씩 공동 매너를 지키는 이 습관이 단체 약속을 잘 지키는 습관이 되고, 그 습관으로 함께 생활하는 친구들에게 신뢰를 쌓아가시는 겁니다.</p>
-                <p>직장인이 되면, 금융 생활에 의해 신용 점수가 쌓이는데요. 그 전부터 개인 습관으로 신뢰를 쌓아가는 연습을 하신 후에, 졸업하고 취업하신다면. 더 성숙하고 인정받는 사회인이 되실거에요. 사소한 일상생활 습관이 개인에게는 중요한 성장 요인이 되실겁니다.</p>
+                <p>입주신청서 작성, 쉐어하우스 투어, 저와의 연락 등을 하면서 검증이 되었으니까요. 더 중요한 건, 여러분의 목적을 위해 (학업, 직장 등) 클레오쉐어하우스에서 생활하는 기간이지요. 한 달에 한 번씩 공동 매너를 지키는 이 습관이 단체 약속을 잘 지키는 습관이 되고, 그 습관으로 함께 생활하는 친구들에게 신뢰를 쌓아 가시는 거예요.</p>
+                <p>직장인이 되면 금융 생활을 통해 신용 점수가 쌓이는데요. 그 전부터 개인 습관으로 신뢰를 쌓아 가는 연습을 해 두시고 졸업하고 취업하신다면, 더 성숙하고 인정받는 사회인이 되실 거예요. 사소한 일상 습관이 개인에게는 중요한 성장 요인이 된답니다.</p>
               </div>
             </li>
           </ol>
           <section class="b-toggle">
             <h3>공용공간 청소인증하기</h3>
             <ul class="b-ul">
-              <li>현관에는 각자 1~2개의 신발만 놓고 사용해주세요. 현관은 복이 들어오는 통로라서 신발이 가지런히 정리되면 좋겠습니다.</li>
+              <li>현관에는 각자 1~2개의 신발만 놓고 사용해 주세요. 현관은 복이 들어오는 통로라서 신발이 가지런히 정리되면 참 좋겠어요.</li>
             </ul>
             <figure class="b-fig"><img src="assets/photo-shoe-rack.webp" alt="현관 신발장과 신발 한 켤레" loading="lazy" decoding="async"></figure>
           </section>
-          <p class="b-note">참여자 실명이 담긴 단톡방 캡처는 올리지 않았어요. 위 캡처는 이름과 프로필 사진을 가린 이미지입니다.</p>
+          <p class="b-note">참여자 실명이 담긴 단톡방 캡처는 올리지 않았어요. 위 캡처는 이름과 프로필 사진을 가린 이미지예요.</p>
         </div>
       </article>
 
@@ -1039,9 +1083,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       <article class="detail" data-id="guide" hidden>
         <div class="sheet-head">
           <div class="sheet-meta"><span class="chip chip-done">계약완료</span><span>생성일 2024년 8월 11일 오후 5:25</span></div>
-          <h2>📄 입주자 안내문 꼭 읽어주세요</h2>
+          <h2>📄 입주자 안내문 꼭 읽어 주세요</h2>
         </div>
         <div class="sheet-body">
+          <p class="b-p">클레오 쉐어하우스에서 즐겁게 지내는 방법을 16장의 슬라이드에 담았어요. 한 장씩 넘겨 보시며 편하게 확인해 주세요 😊</p>
           <div class="slides">
             <div class="slide-track" tabindex="0" role="group" aria-roledescription="슬라이드" aria-label="입주자 안내문 슬라이드 — 좌우로 넘겨서 볼 수 있어요 (총 16장)">
               <figure class="slide" aria-roledescription="슬라이드" aria-label="1 / 16 · 표지" data-title="표지"><img src="assets/slide-01.webp" alt="표지: 클레오 쉐어하우스 똑순이 입주자들에게 안내하는 글" width="1280" height="720" loading="eager" draggable="false"></figure>
@@ -1078,10 +1123,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
           <h2>6개월마다 재계약 안내</h2>
         </div>
         <div class="sheet-body">
-          <p class="b-lead">공동생활 매너가 좋고 약속을 잘 지키는 경우에 재계약을 제안드립니다.</p>
+          <p class="b-lead">공동생활 매너가 좋고 약속을 잘 지키는 경우에 재계약을 제안드려요.</p>
           <a class="b-callout" href="https://forms.gle/uHp8vaRQwBwUfWzt6" target="_blank" rel="noopener">💡 재계약) 클레오 쉐어하우스 입주자 계약서<span class="lc-go">열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 11 13"/><path d="M19 14v4.2A1.8 1.8 0 0 1 17.2 20H6.8A1.8 1.8 0 0 1 5 18.2V7.8A1.8 1.8 0 0 1 6.8 6H11"/></svg></span></a>
-          <p class="b-lead">상호 협의 하에 재계약 시에는 구글폼으로 계약서를 작성합니다.</p>
-          <p class="b-lead">상호 협의 하에 재계약이 안될 경우, 다음 입주 신청자에게 방 보여주는 것에 협조합니다.</p>
+          <p class="b-lead">상호 협의 하에 재계약하실 때에는 구글폼으로 계약서를 작성해요.</p>
+          <p class="b-lead">상호 협의 하에 재계약이 어려울 경우, 다음 입주 신청자에게 방을 보여 드리는 것에 협조해 주시면 감사해요.</p>
           <section class="b-table">
             <h3>재계약 리스트</h3>
             <div class="table-scroll">
@@ -1098,6 +1143,148 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
               </table>
             </div>
             <p class="b-note">개인정보 보호를 위해 이름은 ‘입주자 1~4’로 익명 표시했어요. 본인 계약 기간과 방 배정은 운영자에게 확인해 주세요.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- 10. 계약기간 · 외부차량 3번게이트 -->
+      <article class="detail" data-id="car" hidden>
+        <div class="sheet-head">
+          <div class="sheet-meta"><span class="chip chip-period">계약기간</span><span>생성일 2024년 7월 28일 오후 1:41</span></div>
+          <h2>🚗 외부차량은 3번게이트</h2>
+        </div>
+        <div class="sheet-body">
+          <p class="b-p">쉐어하우스에 차량을 갖고 오시는 날이 있으면, 3번 게이트만 기억해 주세요 😊</p>
+          <figure class="b-fig"><img src="assets/photo-gate3.webp" alt="SK 스카이뷰 아파트 3번 게이트 — 건물 위에 GATE 3 표지판과 용정공원로 33 주소가 보인다" loading="lazy" decoding="async"><figcaption>SK 스카이뷰 아파트 3번 게이트(GATE 3) — 용정공원로 33</figcaption></figure>
+          <ul class="b-ul">
+            <li>쉐어하우스 투어 하러 오시거나, 부모님이 계절별로 짐을 갖다주실 때처럼 차량을 갖고 오실 때는 제가 아파트 앱으로 차량 등록을 해드려요.</li>
+            <li>등록된 외부 차량은 3번 게이트에서만 차단기가 열려요. 그래서 꼭 SK 스카이뷰 아파트 3번 게이트로 들어와 주세요!</li>
+          </ul>
+          <section class="b-steps">
+            <h3>영상 속 핵심 장면</h3>
+            <p class="steps-intro">3번 게이트로 오시는 길을 자동차로 달리며 찍은 영상(2분 42초)이에요. 길의 흐름을 알 수 있는 핵심 장면 4컷으로 먼저 정리해 두었어요.</p>
+            <ol class="steps-list">
+              <li class="step">
+                <figure class="step-fig"><img src="assets/step-car-1.webp" alt="아파트 단지 사이 도로를 따라 직진하는 길 — 도로에 30 표시가 보인다" loading="lazy" decoding="async"></figure>
+                <span class="step-no">1단계</span>
+                <p class="step-title">출발! 도로를 따라 직진해요</p>
+                <p class="step-text">아파트 단지 사이 도로를 따라 쭉 직진해요. 도로 바닥에 적힌 30 표시처럼 천천히 달려요.</p>
+              </li>
+              <li class="step">
+                <figure class="step-fig"><img src="assets/step-car-2.webp" alt="30km/h 제한속도 표지와 신호등이 걸린 교차로 — 횡단보도가 보인다" loading="lazy" decoding="async"></figure>
+                <span class="step-no">2단계</span>
+                <p class="step-title">30km/h 제한속도 교차로를 지나요</p>
+                <p class="step-text">하늘에 매달린 30 표지가 있는 교차로가 나와요. 신호를 꼭 확인하고 횡단보도 앞에서 천천히 지나가요.</p>
+              </li>
+              <li class="step">
+                <figure class="step-fig"><img src="assets/step-car-3.webp" alt="큰길을 따라 아파트 단지가 가까워지는 길 — 오른쪽에 게이트 건물이 보인다" loading="lazy" decoding="async"></figure>
+                <span class="step-no">3단계</span>
+                <p class="step-title">아파트 단지가 점점 가까워져요</p>
+                <p class="step-text">큰길을 따라가면 아파트 단지가 가까워지고, 오른쪽에 3번 게이트 건물이 보이기 시작해요.</p>
+              </li>
+              <li class="step">
+                <figure class="step-fig"><img src="assets/step-car-4.webp" alt="3번 게이트 건물 — 위에 GATE 3 표지판이 크게 보인다" loading="lazy" decoding="async"></figure>
+                <span class="step-no">4단계</span>
+                <p class="step-title">GATE 3 도착!</p>
+                <p class="step-text">건물 위에 GATE 3라고 적힌 표지판이 보이면 다 왔어요. 등록된 외부 차량은 이 3번 게이트에서만 차단기가 열려요.</p>
+              </li>
+            </ol>
+          </section>
+          <p class="b-note">주행 영상은 길 안내용이라 핵심 장면 사진으로만 담았어요. 차량을 갖고 오실 때는 차량 등록을 해 주셔야 3번 게이트 차단기가 열려요.</p>
+        </div>
+      </article>
+
+      <!-- 11. 계약종료 · 개인물건 정리할 때 확인할 것 -->
+      <article class="detail" data-id="moveout" hidden>
+        <div class="sheet-head">
+          <div class="sheet-meta"><span class="chip chip-end">계약종료</span><span>생성일 2024년 7월 28일 오후 1:41</span></div>
+          <h2>🧳 개인물건 정리할 때 확인할 것</h2>
+        </div>
+        <div class="sheet-body">
+          <p class="b-p">함께 지내던 방을 정리하고 새 출발을 준비하는 날이에요. 아래 순서대로 차근차근 챙겨 주세요 😊</p>
+          <ol class="b-ol">
+            <li>
+              <p class="ol-main">개인 공간 정리와 물건 챙기기</p>
+              <div class="ol-subs"><p>공용공간을 청소·정리하듯이 개인공간도 정리하고 물건을 챙겨 주세요.</p></div>
+            </li>
+            <li>
+              <p class="ol-main">개인공간 사진을 찍어 개인톡으로 보내기</p>
+              <div class="ol-subs"><p>개인물건을 다 챙겨서 빼신 뒤, 개인공간 사진을 찍어서 저에게 개인톡으로 보내 주세요.</p></div>
+            </li>
+            <li>
+              <p class="ol-main">쓰레기는 직접 버리고, 남기는 짐 없이</p>
+              <div class="ol-subs"><p>쓰레기는 직접 버려 주시고요. 놓고 가는 짐이 없도록 정리해 주세요. 놓고 가신 짐은 대청소할 때 폐기 처리돼요.</p></div>
+            </li>
+            <li>
+              <p class="ol-main">청소가 미비하거나 버리고 간 짐이 있으면</p>
+              <div class="ol-subs"><p>청소가 미비하거나 버리고 간 짐이 있을 경우, 보증금에서 청소비로 5만 원이 제외돼요.</p></div>
+            </li>
+            <li>
+              <p class="ol-main">대청소 후에는 비번이 바뀌어요</p>
+              <div class="ol-subs"><p>짐을 빼신 뒤 제가 정기관리 때 대청소를 하러 인천에 가요. 그 이후에는 비번이 바뀌어 쉐어하우스에 출입하실 수 없으니, 가능하면 개인 물건은 모두 챙겨 가 주세요.</p></div>
+            </li>
+          </ol>
+          <section class="b-steps">
+            <h3>개인물건 정리하고 사진보내기 (예시)</h3>
+            <p class="steps-intro">개인물건을 모두 빼고 나면, 아래 예시처럼 깔끔하게 정리된 공간을 사진으로 찍어 개인톡으로 보내 주세요. 좌우로 넘기면서 볼 수 있어요.</p>
+            <div class="slides">
+              <div class="slide-track" tabindex="0" role="group" aria-roledescription="슬라이드" aria-label="개인물건 정리 예시 사진 — 좌우로 넘겨서 볼 수 있어요 (총 5장)">
+                <figure class="slide" aria-roledescription="슬라이드" aria-label="1 / 5 · 방 전체" data-title="방 전체"><img src="assets/photo-end-ex1.webp" alt="개인물건을 모두 뺀 방 — 침대와 책상, 의자만 남아 있다" width="1024" height="1365" loading="lazy" draggable="false"></figure>
+                <figure class="slide" aria-roledescription="슬라이드" aria-label="2 / 5 · 옷장 선반" data-title="옷장 선반"><img src="assets/photo-end-ex2.webp" alt="물건을 모두 뺀 옷장 선반" width="1024" height="1318" loading="lazy" draggable="false"></figure>
+                <figure class="slide" aria-roledescription="슬라이드" aria-label="3 / 5 · 옷장" data-title="옷장"><img src="assets/photo-end-ex3.webp" alt="옷걸이 봉만 남은 빈 옷장" width="1024" height="1308" loading="lazy" draggable="false"></figure>
+                <figure class="slide" aria-roledescription="슬라이드" aria-label="4 / 5 · 냉장고 서랍" data-title="냉장고 서랍"><img src="assets/photo-end-ex4.webp" alt="바구니만 남은 냉장고 서랍" width="1024" height="1362" loading="lazy" draggable="false"></figure>
+                <figure class="slide" aria-roledescription="슬라이드" aria-label="5 / 5 · 책상 서랍" data-title="책상 서랍"><img src="assets/photo-end-ex5.webp" alt="열어 둔 빈 책상 서랍" width="1024" height="1357" loading="lazy" draggable="false"></figure>
+              </div>
+              <div class="slide-bar">
+                <button class="slide-btn" type="button" data-slide-prev>이전</button>
+                <span class="slide-count" aria-live="polite">1 / 5</span>
+                <button class="slide-btn" type="button" data-slide-next>다음</button>
+              </div>
+              <p class="slide-caption" aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="b-toggle">
+            <h3>카드 키 반납하기</h3>
+            <figure class="b-fig"><img src="assets/photo-cardkey-return.webp" alt="SK VIEW 카드 키 두 장이 줄에 달린 사진" loading="lazy" decoding="async"><figcaption>카드 키 반납 예시 — 사진에는 2개가 보이지만, 내가 받은 카드 키 1개를 책상 서랍장 윗 칸에 넣어 주세요.</figcaption></figure>
+            <ul class="b-ul">
+              <li>입주할 때 받은 카드 키는 꼭 반납해 주셔야 해요. 책상 서랍장 윗 칸에 넣어 주세요. 서랍장에 넣어 두었다는 사진도 함께 보내 주시면 감사해요 😊</li>
+              <li>카드 키를 분실하면 나머지 4개를 모두 교체해야 하기 때문에 보증금에서 2만 원을 제외해요.</li>
+            </ul>
+            <p class="b-alert">카드키는 <strong>전체 5개(입주자 4명 카드 + 매니저 비상용 카드 1개)</strong>예요. <strong>하나라도 분실하면 전체 5개를 모두 새로 발급받아야 해서 보증금에서 2만 원을 제외</strong>해요.</p>
+          </section>
+          <section class="bye bye-compact" aria-label="마무리 인사">
+            <svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <p class="bye-title">클레오쉐어하우스에서 생활 잘하고 마무리해 주셔서 감사합니다.</p>
+            <p>함께 지내온 시간 덕분에 클레오쉐어하우스도 더 따뜻했어요. 앞으로의 새로운 시작도 늘 응원할게요! 💛</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- 12. 계약종료 · 보증금 돌려받기 -->
+      <article class="detail" data-id="deposit" hidden>
+        <div class="sheet-head">
+          <div class="sheet-meta"><span class="chip chip-end">계약종료</span><span>생성일 2024년 7월 28일 오후 1:41</span></div>
+          <h2>💰 보증금 돌려받기</h2>
+        </div>
+        <div class="sheet-body">
+          <p class="b-p">보증금은 아파트 관리비를 정산한 뒤에 돌려드려요. 아래 내용을 읽어 보시고, 궁금한 점이 있으면 편하게 물어봐 주세요 😊</p>
+          <ul class="b-ul">
+            <li>쉐어하우스 보증금은 아파트 관리비 정산 때문에, 퇴실하신 다음 달(익월)에 돌려드려요.</li>
+            <li>입주하실 때 계약서에 적혀 있었고, 동의해 주신 부분이에요.</li>
+            <li>목돈이라 저도 신경 쓰고 있어요. 관리비를 정확히 받아 정산해 드리고 싶어서예요.</li>
+            <li>제가 블로그에도 글을 써 두었으니, 아래 링크에서 편하게 읽어 보세요.</li>
+          </ul>
+          <p class="b-link">
+            <a class="linkcard" href="https://blog.naver.com/cleoahn/222900425593" target="_blank" rel="noopener">
+              <span class="lc-main"><span class="lc-label">쉐어하우스운영 노하우 보증금 돌려줄땐 내가 먼저연락하기</span><span class="lc-hint">네이버 블로그 글 · 외부로 열려요</span></span>
+              <span class="lc-go">열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 11 13"/><path d="M19 14v4.2A1.8 1.8 0 0 1 17.2 20H6.8A1.8 1.8 0 0 1 5 18.2V7.8A1.8 1.8 0 0 1 6.8 6H11"/></svg></span>
+            </a>
+          </p>
+          <p class="b-note">블로그 글에는 보증금을 관리비 정산 후 돌려드리는 이야기와 6개월 계약 이야기가 함께 적혀 있어요.</p>
+          <section class="bye bye-compact" aria-label="마무리 인사">
+            <svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <p class="bye-title">클레오쉐어하우스에서 생활 잘하고 마무리해 주셔서 감사합니다.</p>
+            <p>함께 지내온 시간 덕분에 클레오쉐어하우스도 더 따뜻했어요. 앞으로의 새로운 시작도 늘 응원할게요! 💛</p>
           </section>
         </div>
       </article>
@@ -1135,7 +1322,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     },
     {
       id: 'security', state: '계약완료', emoji: '🗝️',
-      title: '아파트 보안 : 현관문 꽉 당겨서 닫기 영상 확인해주세요',
+      title: '아파트 보안 : 현관문 꼭 당겨서 닫아 주세요',
       createdShort: '2024.07.28',
       summary: '드나들 때 현관문을 꼭 당겨서 닫아 주세요. 안전하게 닫는 방법을 3단계 사진과 설명으로 확인하고, 유튜브 영상으로도 볼 수 있어요.',
       keywords: '아파트 보안 현관문 닫기 당겨서 잠금 문단속 영상 유튜브 도어락',
@@ -1143,23 +1330,23 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     },
     {
       id: 'lights', state: '계약완료', emoji: '💡',
-      title: '(일괄소등) 쉐어하우스 내부에 전등이 안들어올 때 꼭 확인해주세요',
+      title: '(일괄소등) 쉐어하우스 내부에 전등이 안 들어올 때 꼭 확인해 주세요',
       createdShort: '2024.07.28',
-      summary: '집 안 전등이 안 들어오면 현관 쪽 벽면 패널의 ‘일괄소등’ 버튼을 눌러 주세요. 방법을 단계별 사진으로 확인하세요.',
+      summary: '집 안 전등이 안 들어오면 현관 쪽 벽면 패널의 ‘일괄소등’ 버튼을 눌러 주세요. 방법을 단계별 사진으로 함께 확인해 봐요.',
       keywords: '일괄소등 전등 불 소등 버튼 현관 거실 가스차단 콘센트 불이 안들어올때 SK VIEW',
       assets: '핵심 장면 4 · 사진 1'
     },
     {
       id: 'kitchen', state: '계약기간', emoji: '📦',
-      title: '(공용공간) 주방에서 내 공간 찾기 냉장고 냉동고 사이좋게 나눠쓰기 영상 꼭 확인해주세요',
+      title: '(공용공간) 주방에서 내 공간 찾기 — 냉장고·냉동고 사이좋게 나눠 쓰기, 영상 꼭 확인해 주세요',
       createdShort: '2024.07.28',
-      summary: '냉장고·냉동고·신발장은 A·B·C·D 이름표 자리를 나눠 씁니다. 이름표 위치를 단계별 사진으로 확인하세요.',
+      summary: '냉장고·냉동고·신발장은 A·B·C·D 이름표 자리를 나눠 써요. 이름표 위치를 단계별 사진으로 함께 확인해 봐요.',
       keywords: '공용공간 주방 냉장고 냉동고 냉동실 신발장 수납장 네임택 이름표 자리 1인실 2인실 파우더룸 옷장 내자리 신선냉동실 신선야채실',
       assets: '핵심 장면 5 · 사진 1'
     },
     {
       id: 'bill', state: '계약기간', emoji: '💣',
-      title: '관리비 알뜰하게 생활하기 관리비폭탄맞지않기위해 일괄소등 꼭 확인해주세요',
+      title: '관리비 알뜰하게 생활하기 — 관리비 폭탄 맞지 않게 일괄소등 꼭 확인해 주세요',
       createdShort: '2024.07.28',
       summary: '관리비는 N/1 부담. 외출 전 일괄소등 누르기, 보일러는 22~23도 — 관리비 폭탄을 막는 생활 수칙이에요.',
       keywords: '관리비 보일러 난방 에어컨 선풍기 전기 가스 환풍기 온도 외출모드 커뮤니티비용 폭탄 일괄소등',
@@ -1167,15 +1354,23 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     },
     {
       id: 'cleaning', state: '계약기간', emoji: '🧽',
-      title: '공동매너 : 공용공간 청소인증하는 방법 사진 꼭 확인해주시고 자기 순서일 때 단톡방에 인증해주세요.',
+      title: '공동매너 : 공용공간 청소인증하는 방법 — 사진 꼭 확인하시고, 자기 순서일 때 단톡방에 인증해 주세요.',
       createdShort: '2024.07.28',
       summary: '공용공간은 순번제로 청소하고, 화·금요일 밤 10시까지 단톡방에 타임스탬프 사진으로 인증해 주세요.',
       keywords: '공동매너 청소 청소인증 인증 단톡방 타임스탬프 신발 신발장 현관 분리수거 쓰레기 순번 화장실 거실 청소기 걸레',
       assets: '사진 4'
     },
     {
+      id: 'car', state: '계약기간', emoji: '🚗',
+      title: '외부차량은 3번게이트',
+      createdShort: '2024.07.28',
+      summary: '쉐어하우스 투어나 부모님이 짐을 갖다주실 때처럼 차량을 갖고 오실 때는 아파트 앱으로 차량을 등록해 드려요. 등록된 외부 차량은 3번 게이트로만 들어올 수 있어요.',
+      keywords: '외부차량 3번게이트 3번 게이트 차량 아파트앱 차량등록 차단기 주차 투어 부모님 게이트 GATE3',
+      assets: '핵심 장면 4 · 사진 1'
+    },
+    {
       id: 'guide', state: '계약완료', emoji: '📄',
-      title: '입주자 안내문 꼭 읽어주세요',
+      title: '입주자 안내문 꼭 읽어 주세요',
       createdShort: '2024.08.11',
       summary: '꼭 읽어야 할 입주자 안내문 슬라이드 16장 — 주방·거실·화장실·다용도실 사용법과 Good/Bad Case.',
       keywords: '안내문 슬라이드 규칙 주방 거실 화장실 다용도실 건조기 세탁기 베드케이스 굿케이스 청소 인증 보일러 소등 Bad Case Good Case 냉장고 신발장',
@@ -1185,9 +1380,25 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       id: 'renew', state: '재계약', emoji: '',
       title: '6개월마다 재계약 안내',
       createdShort: '2026.06.14',
-      summary: '공동생활 매너가 좋으면 재계약을 제안드립니다. 구글폼 계약서와 재계약 리스트를 확인하세요.',
+      summary: '공동생활 매너가 좋으면 재계약을 제안드려요. 구글폼 계약서와 재계약 리스트를 확인해 보세요.',
       keywords: '재계약 계약 6개월 계약서 구글폼 리스트 방 보여주기 계약기간 연장',
       assets: ''
+    },
+    {
+      id: 'moveout', state: '계약종료', emoji: '🧳',
+      title: '개인물건 정리할 때 확인할 것',
+      createdShort: '2024.07.28',
+      summary: '퇴실 전에 개인공간을 정리하고 사진을 찍어 개인톡으로 보내 주세요. 카드 키는 책상 서랍장 윗 칸에 넣어 반납해요. 청소가 미비하면 보증금에서 청소비 5만 원이 빠져요.',
+      keywords: '계약종료 퇴실 개인물건 정리 청소 사진 개인톡 카드키 반납 서랍장 청소비 5만원 대청소 비번 폐기 쓰레기 예시',
+      assets: '단계 5 · 예시 사진 5 · 사진 1'
+    },
+    {
+      id: 'deposit', state: '계약종료', emoji: '💰',
+      title: '보증금 돌려받기',
+      createdShort: '2024.07.28',
+      summary: '보증금은 아파트 관리비를 정산한 뒤 퇴실하신 다음 달(익월)에 돌려드려요. 정산 원칙을 블로그 글에서도 확인할 수 있어요.',
+      keywords: '계약종료 보증금 환불 관리비 정산 익월 다음달 퇴실 블로그 계약서',
+      assets: '블로그 글 1'
     }
   ];
 
@@ -1196,7 +1407,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     { key: '입주신청', hint: '입주 전에 챙기는 것', chip: 'chip-applying' },
     { key: '계약완료', hint: '계약하고 꼭 확인해요', chip: 'chip-done' },
     { key: '계약기간', hint: '함께 사는 동안의 생활 수칙', chip: 'chip-period' },
-    { key: '재계약', hint: '6개월마다 확인해요', chip: 'chip-renew' }
+    { key: '재계약', hint: '6개월마다 확인해요', chip: 'chip-renew' },
+    { key: '계약종료', hint: '퇴실 전에 차근차근 챙겨요', chip: 'chip-end' }
   ];
   var CHIP_OF = {};
   GROUPS.forEach(function (g) { CHIP_OF[g.key] = g.chip; });
@@ -1352,6 +1564,17 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     });
   }
 
+  /* 계약종료 탭 아래에 함께 보여 주는 마무리 인사 박스 */
+  var BYE_HEART = '<svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  function byeBox(compact) {
+    var box = el('section', 'bye' + (compact ? ' bye-compact' : ''));
+    box.setAttribute('aria-label', '마무리 인사');
+    box.innerHTML = BYE_HEART
+      + '<p class="bye-title">클레오쉐어하우스에서 생활 잘하고 마무리해 주셔서 감사합니다.</p>'
+      + '<p>함께 지내온 시간 덕분에 클레오쉐어하우스도 더 따뜻했어요.<br>앞으로의 새로운 시작도 늘 응원할게요! 💛</p>';
+    return box;
+  }
+
   function cardFor(it) {
     var card = document.createElement('button');
     card.type = 'button';
@@ -1407,6 +1630,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       var cards = el('div', 'cards');
       rows.forEach(function (it) { cards.appendChild(cardFor(it)); });
       sec.appendChild(cards);
+      if (g.key === '계약종료' && currentTab === '계약종료') {
+        sec.appendChild(byeBox(true));
+      }
       listEl.appendChild(sec);
       shown += rows.length;
     });
