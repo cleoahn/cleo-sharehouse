@@ -700,7 +700,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
 }
 .b-note-privacy strong { font-size: 15px; font-weight: 700; color: var(--ink); }
 
-/* ─── 마무리 인사 박스 (계약종료 탭·상세·페이지 하단) ─── */
+/* ─── 마무리 인사 박스 (계약종료 탭·계약종료 상세) ─── */
 .bye {
   margin: 28px 0 4px;
   padding: 24px 18px 22px;
@@ -761,12 +761,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     <br>
     <button class="btn ghost" type="button" id="resetAll">전체 안내 보기</button>
   </div>
-
-  <section class="bye" id="bye" aria-labelledby="byeTitle">
-    <svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-    <h2 id="byeTitle">클레오쉐어하우스에서 생활 잘하고 마무리해 주셔서 감사합니다.</h2>
-    <p class="bye-cheer">함께 지내온 시간 덕분에 클레오쉐어하우스도 더 따뜻했어요.<br>앞으로의 새로운 시작도 늘 응원할게요! 💛</p>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -1244,13 +1238,13 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
             </div>
           </section>
           <section class="b-toggle">
-            <h3>카드 키 반납하기</h3>
-            <figure class="b-fig"><img src="assets/photo-cardkey-return.webp" alt="SK VIEW 카드 키 두 장이 줄에 달린 사진" loading="lazy" decoding="async"><figcaption>카드 키 반납 예시 — 사진에는 2개가 보이지만, 내가 받은 카드 키 1개를 책상 서랍장 윗 칸에 넣어 주세요.</figcaption></figure>
+            <h3>입주 카드키와 음식물쓰레기 카드 반납하기</h3>
+            <figure class="b-fig"><img src="assets/photo-cardkey-return.webp" alt="SK VIEW 입주 카드키 두 장이 줄에 달린 사진" loading="lazy" decoding="async"><figcaption>입주 카드키 반납 예시 — 사진에는 2개가 보이지만, 내가 받은 입주 카드키 1개를 음식물쓰레기 카드와 함께 책상 서랍장 윗 칸에 넣어 주세요.</figcaption></figure>
             <ul class="b-ul">
-              <li>입주할 때 받은 카드 키는 꼭 반납해 주셔야 해요. 책상 서랍장 윗 칸에 넣어 주세요. 서랍장에 넣어 두었다는 사진도 함께 보내 주시면 감사해요 😊</li>
-              <li>카드 키를 분실하면 나머지 4개를 모두 교체해야 하기 때문에 보증금에서 2만 원을 제외해요.</li>
+              <li>입주할 때 받은 입주 카드키와 음식물쓰레기 카드는 꼭 함께 반납해 주셔야 해요. 책상 서랍장 윗 칸에 넣어 주세요. 서랍장에 넣어 두었다는 사진도 함께 보내 주시면 감사해요 😊</li>
+              <li>입주 카드키를 분실하면 나머지 4개를 모두 교체해야 하기 때문에 보증금에서 2만 원을 제외해요.</li>
             </ul>
-            <p class="b-alert">카드키는 <strong>전체 5개(입주자 4명 카드 + 매니저 비상용 카드 1개)</strong>예요. <strong>하나라도 분실하면 전체 5개를 모두 새로 발급받아야 해서 보증금에서 2만 원을 제외</strong>해요.</p>
+            <p class="b-alert">입주 카드키와 음식물쓰레기 카드는 퇴실할 때 함께 반납해 주세요. 입주 카드키는 <strong>전체 5개(입주자 4명 카드 + 매니저 비상용 카드 1개)</strong>예요. <strong>하나라도 분실하면 전체 5개를 모두 새로 발급받아야 해서 보증금에서 2만 원을 제외</strong>해요.</p>
           </section>
           <section class="bye bye-compact" aria-label="마무리 인사">
             <svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -1388,8 +1382,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
       id: 'moveout', state: '계약종료', emoji: '🧳',
       title: '개인물건 정리할 때 확인할 것',
       createdShort: '2024.07.28',
-      summary: '퇴실 전에 개인공간을 정리하고 사진을 찍어 개인톡으로 보내 주세요. 카드 키는 책상 서랍장 윗 칸에 넣어 반납해요. 청소가 미비하면 보증금에서 청소비 5만 원이 빠져요.',
-      keywords: '계약종료 퇴실 개인물건 정리 청소 사진 개인톡 카드키 반납 서랍장 청소비 5만원 대청소 비번 폐기 쓰레기 예시',
+      summary: '퇴실 전에 개인공간을 정리하고 사진을 찍어 개인톡으로 보내 주세요. 입주 카드키와 음식물쓰레기 카드는 책상 서랍장 윗 칸에 넣어 반납해요. 청소가 미비하면 보증금에서 청소비 5만 원이 빠져요.',
+      keywords: '계약종료 퇴실 개인물건 정리 청소 사진 개인톡 입주카드키 음식물쓰레기 음쓰카드 반납 서랍장 청소비 5만원 대청소 비번 폐기 쓰레기 예시',
       assets: '단계 5 · 예시 사진 5 · 사진 1'
     },
     {
@@ -1564,7 +1558,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 6px 20px 8px; }
     });
   }
 
-  /* 계약종료 탭 아래에 함께 보여 주는 마무리 인사 박스 */
+  /* 계약종료 탭에서만 함께 보여 주는 마무리 인사 박스 */
   var BYE_HEART = '<svg class="bye-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   function byeBox(compact) {
     var box = el('section', 'bye' + (compact ? ' bye-compact' : ''));
